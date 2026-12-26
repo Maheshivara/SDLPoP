@@ -1387,6 +1387,7 @@ void read_joyst_control() {
 		control_y = CONTROL_HELD_DOWN;
 
 	if (joy_button_states[JOYINPUT_X] & key_state ||
+			joy_button_states[JOYINPUT_B] & key_state || // the button printed A on SF3000
 			joy_axis_ptr[SDL_CONTROLLER_AXIS_TRIGGERLEFT] > 8000 ||
 			joy_axis_ptr[SDL_CONTROLLER_AXIS_TRIGGERRIGHT] > 8000)
 	{
@@ -1715,6 +1716,11 @@ int do_paused() {
 		read_joyst_control();
 	} else {
 		read_keyb_control();
+	}
+	static int last_input = 0;
+	int input = (control_x + 2) * 100 + (control_y + 2) * 10 + (control_shift + 2);
+	if (input != last_input) {
+		last_input = input;
 	}
 	key = process_key();
 	if (is_ending_sequence && is_paused) {

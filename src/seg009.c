@@ -2560,14 +2560,14 @@ void set_gr_mode(byte grmode) {
 #ifdef SDL_HINT_WINDOWS_DISABLE_THREAD_NAMING
 	SDL_SetHint(SDL_HINT_WINDOWS_DISABLE_THREAD_NAMING, "1");
 #endif
-	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER | SDL_INIT_NOPARACHUTE | SDL_INIT_GAMECONTROLLER) != 0) {
-		sdlperror("set_gr_mode: SDL_Init");
-		quit(1);
-	}
-	if (enable_controller_rumble) {
-		if (SDL_InitSubSystem(SDL_INIT_HAPTIC) != 0) {
-			printf("Warning: Haptic subsystem unavailable, ignoring enable_controller_rumble = true\n");
+	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_TIMER |
+             	SDL_INIT_NOPARACHUTE) != 0) {
+    	sdlperror("set_gr_mode: SDL_Init");
+    	quit(1);
 		}
+	
+	if (SDL_InitSubSystem(SDL_INIT_GAMECONTROLLER) != 0) {
+    	printf("Warning: GameController unavailable: %s\n", SDL_GetError());
 	}
 
 	//SDL_EnableUNICODE(1); //deprecated
@@ -3594,8 +3594,16 @@ void process_events() {
 					is_keyboard_mode = 0;
 				}
 #endif
+				// START+SELECT quits the game.
+				if ((event.cbutton.button == SDL_CONTROLLER_BUTTON_START ||
+						event.cbutton.button == SDL_CONTROLLER_BUTTON_BACK) &&
+						SDL_GameControllerGetButton(sdl_controller_, SDL_CONTROLLER_BUTTON_START) &&
+						SDL_GameControllerGetButton(sdl_controller_, SDL_CONTROLLER_BUTTON_BACK)) {
+					quit(0);
+				}
 				switch (event.cbutton.button)
 				{
+					case SDL_CONTROLLER_BUTTON_LEFTSHOULDER: last_key_scancode = SDL_SCANCODE_SPACE; break; // show time left
 					case SDL_CONTROLLER_BUTTON_DPAD_LEFT:  joy_button_states[JOYINPUT_DPAD_LEFT] |= KEYSTATE_HELD | KEYSTATE_HELD_NEW; break; // left
 					case SDL_CONTROLLER_BUTTON_DPAD_RIGHT: joy_button_states[JOYINPUT_DPAD_RIGHT] |= KEYSTATE_HELD | KEYSTATE_HELD_NEW; break; // right
 					case SDL_CONTROLLER_BUTTON_DPAD_UP:    joy_button_states[JOYINPUT_DPAD_UP] |= KEYSTATE_HELD | KEYSTATE_HELD_NEW; break; // up
