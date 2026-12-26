@@ -1,6 +1,6 @@
 {
 	"schema_version": 1,
-	"id": "SDLPoP",
+	"id": "sdlpop",
 	"name": "Prince of Persia",
 	"launcher": "SDLPoP.sh",
 	"launch": {
@@ -9,5 +9,5 @@
 	},
 	"required_file_sets": [],
 	"setup_guide": "RTP",
-	"setup_guide_url": "https://github.com/Maheshivara/SDLPoP/blob/sf3000/README.md"
+	"setup_guide_url": ""
 }
