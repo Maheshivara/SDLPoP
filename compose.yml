@@ -1,0 +1,8 @@
+services:
+    pop-builder:
+        build: .
+        env_file:
+            - .env
+        volumes:
+            - ./out:/SDLPoP/out
+        user: "${MY_UID}:${MY_GID}"
